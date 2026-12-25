@@ -141,14 +141,14 @@ Three ways around it, in the order of how little work they are:
 
 1. **Pull the image instead of building it.** The `image` workflow in
    `.github/workflows/docker.yml` builds `linux/amd64` and `linux/arm64` on a
-   runner of each architecture and pushes a manifest list to GHCR on every
-   `v*` tag. Then drop the `build:` key and
+   runner of each architecture and pushes a manifest list to GHCR for every
+   published GitHub release whose commit is in `main`. Then drop the `build:` key and
    name the image:
 
    ```yaml
    services:
      release-log:
-       image: ghcr.io/<owner>/release-log:1.0.0
+       image: ghcr.io/<owner>/release-log:v1.0.0
    ```
 
 2. **Build elsewhere and push.** `docker buildx build --platform linux/amd64
